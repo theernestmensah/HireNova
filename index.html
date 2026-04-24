@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="HireNova AI helps students and graduates improve their CVs, match job descriptions, and practise interviews with AI-powered feedback. Get hired smarter." />
+  <meta name="keywords" content="AI career platform, CV improvement, interview practice, job search, resume builder, AI feedback" />
+  <meta property="og:title" content="HireNova by Shaviva — Get Hired Smarter" />
+  <meta property="og:description" content="Your AI career coach for CV improvement, job matching, and interview practice." />
+  <meta property="og:type" content="website" />
+  <title>HireNova by Shaviva — Get Hired Smarter</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,600;1,700&family=Inter:wght@300;400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js" defer></script>
+</head>
+<body>
+
+  <!-- ===================== NAVBAR ===================== -->
+  <nav class="navbar" id="navbar" role="navigation" aria-label="Main navigation">
+    <div class="container nav-container">
+      <a href="#" class="logo" aria-label="HireNova AI Home">
+        <div class="logo-icon" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+            <path d="M14 2L24 8V20L14 26L4 20V8L14 2Z" fill="url(#logo-grad)" stroke="none"/>
+            <path d="M10 14L13 17L18 11" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <defs>
+              <linearGradient id="logo-grad" x1="4" y1="2" x2="24" y2="26" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#3B82F6"/>
+                <stop offset="1" stop-color="#1E3A8A"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <span class="logo-text">HireNova <span class="logo-shaviva-wrap">by <em class="logo-shaviva">Shaviva</em></span></span>
+      </a>
+
+      <ul class="nav-links" id="nav-links" role="list">
+        <li><a href="#features" class="nav-link">Features</a></li>
+        <li><a href="#how-it-works" class="nav-link">How It Works</a></li>
+        <li><a href="#testimonials" class="nav-link">Testimonials</a></li>
+        <li><a href="#pricing" class="nav-link">Pricing</a></li>
+        <li><a href="#faq" class="nav-link">FAQ</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <a href="login.html" class="btn btn-ghost" id="nav-login">Log In</a>
+        <a href="trial.html" class="btn btn-primary btn-sm" id="nav-cta">Start Free Trial</a>
+      </div>
+
+      <button class="hamburger" id="hamburger" aria-label="Toggle mobile menu" aria-expanded="false" aria-controls="mobile-menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobile-menu" role="dialog" aria-modal="true" aria-label="Mobile navigation">
+      <ul role="list">
+        <li><a href="#features" class="mobile-link">Features</a></li>
+        <li><a href="#how-it-works" class="mobile-link">How It Works</a></li>
+        <li><a href="#testimonials" class="mobile-link">Testimonials</a></li>
+        <li><a href="#pricing" class="mobile-link">Pricing</a></li>
+        <li><a href="#faq" class="mobile-link">FAQ</a></li>
+      </ul>
+      <div class="mobile-actions">
+        <a href="login.html" class="btn btn-ghost btn-full">Log In</a>
+        <a href="trial.html" class="btn btn-primary btn-full">Start Free Trial</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Overlay -->
+  <div class="overlay" id="overlay" aria-hidden="true"></div>
+
+  <!-- ===================== HERO ===================== -->
+  <section class="hero" id="home" aria-label="Hero section">
+    <!-- Animated background orbs -->
+    <div class="hero-bg" aria-hidden="true">
+      <div class="orb orb-1"></div>
+      <div class="orb orb-2"></div>
+      <div class="orb orb-3"></div>
+      <div class="grid-overlay"></div>
+    </div>
+
+    <div class="container hero-container">
+      <div class="hero-badge" aria-label="Featured badge">
+        <span class="badge-dot" aria-hidden="true"></span>
+        <span>Trusted by 15,000+ job seekers worldwide</span>
+      </div>
+
+      <h1 class="hero-headline">
+        Get Hired <span class="gradient-text">Smarter</span><br/>
+        with AI That<br/>
+        <span class="typewriter-wrapper">
+          <span class="typewriter" id="typewriter" aria-live="polite"></span>
+          <span class="cursor" aria-hidden="true">|</span>
+        </span>
+      </h1>
+
+      <p class="hero-sub">
+        HireNova AI analyses your CV, matches you to job descriptions, and coaches you through realistic interview simulations — so you walk into every opportunity prepared and confident.
+      </p>
+
+      <div class="hero-cta-group">
+        <a href="trial.html" class="btn btn-primary btn-lg" id="hero-cta-primary">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+          Start Your Free Trial
+        </a>
+        <a href="#how-it-works" class="btn btn-outline btn-lg" id="hero-cta-secondary">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/></svg>
+          See How It Works
+        </a>
+      </div>
+
+      <div class="hero-social-proof">
+        <div class="avatar-stack" aria-label="User avatars">
+          <div class="avatar" style="background: linear-gradient(135deg,#f97316,#ef4444)">A</div>
+          <div class="avatar" style="background: linear-gradient(135deg,#8b5cf6,#3b82f6)">K</div>
+          <div class="avatar" style="background: linear-gradient(135deg,#10b981,#3b82f6)">M</div>
+          <div class="avatar" style="background: linear-gradient(135deg,#f59e0b,#ef4444)">S</div>
+          <div class="avatar" style="background: linear-gradient(135deg,#6366f1,#8b5cf6)">J</div>
+        </div>
+        <div class="proof-text">
+          <div class="stars" aria-label="5 star rating">★★★★★</div>
+          <span>4.9/5 from 2,400+ reviews</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Hero floating cards -->
+    <div class="hero-cards" aria-hidden="true">
+      <div class="floating-card card-1">
+        <div class="card-icon"><i data-lucide="file-text"></i></div>
+        <div>
+          <div class="card-title">CV Score Improved</div>
+          <div class="card-val">54% &rarr; 91%</div>
+        </div>
+      </div>
+      <div class="floating-card card-2">
+        <div class="card-icon"><i data-lucide="target"></i></div>
+        <div>
+          <div class="card-title">Job Match Score</div>
+          <div class="card-val">87% Match</div>
+        </div>
+      </div>
+      <div class="floating-card card-3">
+        <div class="card-icon"><i data-lucide="bot"></i></div>
+        <div>
+          <div class="card-title">AI Interview Coach</div>
+          <div class="card-val">Ready to practise</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== TRUSTED BY ===================== -->
+  <section class="trusted" aria-label="Trusted by section">
+    <div class="container">
+      <p class="trusted-label">Trusted by students & grads at</p>
+      <div class="trusted-logos" aria-label="Partner universities and companies">
+        <div class="trusted-logo">University of <strong>Edinburgh</strong></div>
+        <div class="trusted-logo"><strong>UCL</strong> London</div>
+        <div class="trusted-logo"><strong>Manchester</strong> Met</div>
+        <div class="trusted-logo">Durham <strong>University</strong></div>
+        <div class="trusted-logo"><strong>Nottingham</strong> Trent</div>
+        <div class="trusted-logo">Coventry <strong>University</strong></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== FEATURES ===================== -->
+  <section class="features" id="features" aria-label="Features section">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-tag">Why HireNova AI</div>
+        <h2 class="section-title">Everything you need to go from <span class="gradient-text">applicant to hired</span></h2>
+        <p class="section-sub">Four powerful tools, one seamless platform — built specifically for students and early-career professionals.</p>
+      </div>
+
+      <div class="features-grid">
+        <!-- Feature 1 -->
+        <div class="feature-card" id="feat-cv">
+          <div class="feature-icon-wrap" style="--icon-color: #3b82f6">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+          </div>
+          <h3>AI CV Analyser</h3>
+          <p>Get an instant, detailed score on your CV's clarity, impact, keyword density, and ATS compatibility — with specific suggestions to fix every weakness.</p>
+          <ul class="feature-list">
+            <li>ATS keyword optimisation</li>
+            <li>Clarity & impact scoring</li>
+            <li>Section-by-section feedback</li>
+          </ul>
+        </div>
+
+        <!-- Feature 2 -->
+        <div class="feature-card featured" id="feat-match">
+          <div class="feature-badge-top">Most Popular</div>
+          <div class="feature-icon-wrap" style="--icon-color: #6366f1">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          </div>
+          <h3>Job Match Engine</h3>
+          <p>Paste any job description and our AI instantly shows you how well your CV aligns — plus exactly what to add or change to close the gap.</p>
+          <ul class="feature-list">
+            <li>% match score per role</li>
+            <li>Missing keywords revealed</li>
+            <li>Tailored rewrite suggestions</li>
+          </ul>
+        </div>
+
+        <!-- Feature 3 -->
+        <div class="feature-card" id="feat-interview">
+          <div class="feature-icon-wrap" style="--icon-color: #8b5cf6">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          </div>
+          <h3>AI Interview Coach</h3>
+          <p>Practice with realistic interview questions generated from your CV and target role. Receive instant AI feedback on content, structure, and confidence.</p>
+          <ul class="feature-list">
+            <li>Role-specific questions</li>
+            <li>STAR method guidance</li>
+            <li>Instant answer feedback</li>
+          </ul>
+        </div>
+
+        <!-- Feature 4 -->
+        <div class="feature-card" id="feat-feedback">
+          <div class="feature-icon-wrap" style="--icon-color: #10b981">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+          </div>
+          <h3>Progress Tracker</h3>
+          <p>Track your CV improvement over time, see your interview scores trending upward, and build a portfolio of readiness to keep you motivated.</p>
+          <ul class="feature-list">
+            <li>Weekly improvement reports</li>
+            <li>Skill gap dashboard</li>
+            <li>Readiness confidence score</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== BEFORE / AFTER CV ===================== -->
+  <section class="before-after" id="how-it-works" aria-label="Before and after CV improvement">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-tag">See the Difference</div>
+        <h2 class="section-title">Your CV, <span class="gradient-text">transformed</span></h2>
+        <p class="section-sub">See a real example of how HireNova AI rewrites and elevates an average CV into a compelling, ATS-ready one.</p>
+      </div>
+
+      <div class="ba-wrapper">
+        <!-- BEFORE -->
+        <div class="ba-card before">
+          <div class="ba-label before-label">
+            <span class="label-dot red"></span> Before HireNova AI
+          </div>
+          <div class="cv-preview">
+            <div class="cv-header-row">
+              <div class="cv-name-block">
+                <div class="cv-name">John Smith</div>
+                <div class="cv-contact faded">john.smith@gmail.com | 07700 900123</div>
+              </div>
+              <div class="cv-score-badge bad">54<span>/100</span></div>
+            </div>
+            <div class="cv-section">
+              <div class="cv-section-title faded">Profile</div>
+              <div class="cv-text faded">"I am a hardworking individual who is looking for a job in marketing. I am a good team player and work well under pressure."</div>
+            </div>
+            <div class="cv-section">
+              <div class="cv-section-title faded">Experience</div>
+              <div class="cv-job faded">
+                <div class="cv-job-title">Marketing Intern — ABC Ltd <span class="cv-date">Jun–Sep 2023</span></div>
+                <div class="cv-bullet faded">• Helped with social media</div>
+                <div class="cv-bullet faded">• Did some email campaigns</div>
+                <div class="cv-bullet faded">• Assisted the team with tasks</div>
+              </div>
+            </div>
+            <div class="cv-issues">
+              <div class="issue-tag"><i data-lucide="x-circle"></i> Vague language</div>
+              <div class="issue-tag"><i data-lucide="x-circle"></i> No metrics</div>
+              <div class="issue-tag"><i data-lucide="x-circle"></i> Missing keywords</div>
+              <div class="issue-tag"><i data-lucide="x-circle"></i> Weak impact</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Arrow -->
+        <div class="ba-arrow" aria-hidden="true">
+          <div class="arrow-circle">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </div>
+          <div class="arrow-label">AI Magic</div>
+        </div>
+
+        <!-- AFTER -->
+        <div class="ba-card after">
+          <div class="ba-label after-label">
+            <span class="label-dot green"></span> After HireNova AI
+          </div>
+          <div class="cv-preview">
+            <div class="cv-header-row">
+              <div class="cv-name-block">
+                <div class="cv-name">John Smith</div>
+                <div class="cv-contact">john.smith@gmail.com | linkedin.com/in/johnsmith | London</div>
+              </div>
+              <div class="cv-score-badge good">91<span>/100</span></div>
+            </div>
+            <div class="cv-section">
+              <div class="cv-section-title">Profile</div>
+              <div class="cv-text">"Results-driven Marketing graduate with 3 months' industry experience driving brand growth through data-informed social media and email campaigns. Skilled in content strategy, audience segmentation, and campaign analytics."</div>
+            </div>
+            <div class="cv-section">
+              <div class="cv-section-title">Experience</div>
+              <div class="cv-job">
+                <div class="cv-job-title">Marketing Intern — ABC Ltd <span class="cv-date">Jun–Sep 2023</span></div>
+                <div class="cv-bullet">• Grew Instagram following by <strong>34%</strong> in 12 weeks through a targeted content strategy</div>
+                <div class="cv-bullet">• Executed 6 email campaigns reaching <strong>8,000+</strong> subscribers, achieving 28% open rate</div>
+                <div class="cv-bullet">• Collaborated cross-functionally to launch a rebrand, delivering assets 3 days ahead of schedule</div>
+              </div>
+            </div>
+            <div class="cv-wins">
+              <div class="win-tag"><i data-lucide="check-circle-2"></i> Quantified results</div>
+              <div class="win-tag"><i data-lucide="check-circle-2"></i> ATS keywords</div>
+              <div class="win-tag"><i data-lucide="check-circle-2"></i> Strong verbs</div>
+              <div class="win-tag"><i data-lucide="check-circle-2"></i> High impact</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Stat row -->
+      <div class="ba-stats">
+        <div class="ba-stat">
+          <div class="stat-num" data-target="37">0</div>
+          <div class="stat-label">average score<br/>increase (points)</div>
+        </div>
+        <div class="ba-stat">
+          <div class="stat-num" data-target="3">0</div>
+          <div class="stat-label">minutes to get your<br/>full AI analysis</div>
+        </div>
+        <div class="ba-stat">
+          <div class="stat-num" data-target="82" data-suffix="%">0</div>
+          <div class="stat-label">users felt more<br/>confident applying</div>
+        </div>
+        <div class="ba-stat">
+          <div class="stat-num" data-target="15000" data-formatted="true">0</div>
+          <div class="stat-label">CVs improved<br/>and counting</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== INTERVIEW SECTION ===================== -->
+  <section class="interview-section" id="interview" aria-label="AI Interview Practice section">
+    <div class="container">
+      <div class="interview-layout">
+        <div class="interview-content">
+          <div class="section-tag">AI Interview Coach</div>
+          <h2 class="section-title">Practise like it's <span class="gradient-text">the real thing</span></h2>
+          <p class="section-sub" style="text-align:left; max-width:480px;">Our AI generates role-specific interview questions based on your CV and the job you're targeting. Answer out loud or in text — then receive detailed, constructive feedback instantly.</p>
+          <ul class="interview-points">
+            <li>
+              <div class="point-icon" style="--c:#3b82f6"><i data-lucide="target"></i></div>
+              <div>
+                <strong>Personalised Questions</strong>
+                <p>Questions are generated from your actual CV experience and the job description — not generic lists.</p>
+              </div>
+            </li>
+            <li>
+              <div class="point-icon" style="--c:#8b5cf6"><i data-lucide="zap"></i></div>
+              <div>
+                <strong>Instant AI Feedback</strong>
+                <p>Get scored on clarity, relevance, and structure. Learn what made a strong answer and how to improve weak ones.</p>
+              </div>
+            </li>
+            <li>
+              <div class="point-icon" style="--c:#10b981"><i data-lucide="trending-up"></i></div>
+              <div>
+                <strong>Build Real Confidence</strong>
+                <p>The more you practise, the better you get. Track your improvement session by session.</p>
+              </div>
+            </li>
+          </ul>
+          <a href="trial.html" class="btn btn-primary btn-lg" id="interview-cta">Try Interview Practice <i data-lucide="arrow-right" class="btn-icon"></i></a>
+        </div>
+
+        <div class="interview-demo" aria-label="Interview practice demo">
+          <div class="demo-card">
+            <div class="demo-header">
+              <div class="demo-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+              <div class="demo-title">AI Interview Coach</div>
+              <div class="demo-badge live">● LIVE</div>
+            </div>
+            <div class="demo-body">
+              <div class="demo-role-tag">Marketing Executive @ TechCorp</div>
+              <div class="demo-question">
+                <div class="q-label">Question 3 of 8</div>
+                <p>"Tell me about a time you used data to make a key marketing decision. What was the outcome?"</p>
+              </div>
+              <div class="demo-answer-area">
+                <div class="answer-typing" id="demo-typing"></div>
+                <span class="typing-cursor" aria-hidden="true">|</span>
+              </div>
+              <div class="demo-feedback">
+                <div class="feedback-bar">
+                  <span>Structure</span>
+                  <div class="bar-track"><div class="bar-fill" style="width:88%"></div></div>
+                  <span>88%</span>
+                </div>
+                <div class="feedback-bar">
+                  <span>Relevance</span>
+                  <div class="bar-track"><div class="bar-fill" style="width:76%"></div></div>
+                  <span>76%</span>
+                </div>
+                <div class="feedback-bar">
+                  <span>Clarity</span>
+                  <div class="bar-track"><div class="bar-fill" style="width:92%"></div></div>
+                  <span>92%</span>
+                </div>
+              </div>
+              <div class="demo-tip"><i data-lucide="lightbulb"></i> Great STAR structure! Add a specific metric to maximise impact.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== TESTIMONIALS ===================== -->
+  <section class="testimonials" id="testimonials" aria-label="Testimonials section">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-tag">Real Stories</div>
+        <h2 class="section-title">Students who <span class="gradient-text">levelled up</span></h2>
+        <p class="section-sub">Don't take our word for it — here's what our users achieved after using HireNova AI to prepare.</p>
+      </div>
+
+      <div class="testimonials-grid">
+        <div class="testimonial-card" id="testi-1">
+          <div class="testi-stars" aria-label="5 stars">★★★★★</div>
+          <blockquote>"I went from zero callbacks to three interview invites in two weeks. HireNova AI showed me exactly what my CV was missing and helped me practise until I felt genuinely ready."</blockquote>
+          <div class="testi-author">
+            <div class="testi-avatar" style="background:linear-gradient(135deg,#3b82f6,#8b5cf6)">A</div>
+            <div>
+              <div class="testi-name">Amara K.</div>
+              <div class="testi-role">Psychology Graduate · Landed HR role at Deloitte</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial-card featured-testi" id="testi-2">
+          <div class="testi-stars" aria-label="5 stars">★★★★★</div>
+          <blockquote>"The Job Match feature is mind-blowing. I could see exactly which keywords I was missing for each role and fix them in minutes. My CV went from 52% to 89% match on the role I actually got!"</blockquote>
+          <div class="testi-author">
+            <div class="testi-avatar" style="background:linear-gradient(135deg,#10b981,#3b82f6)">M</div>
+            <div>
+              <div class="testi-name">Marcus T.</div>
+              <div class="testi-role">Engineering Grad · Secured Software role at HSBC</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial-card" id="testi-3">
+          <div class="testi-stars" aria-label="5 stars">★★★★★</div>
+          <blockquote>"The interview coach is brilliant. I practised my answers every evening for a week. When the real interview came, I was calm and knew exactly what to say. I got the job."</blockquote>
+          <div class="testi-author">
+            <div class="testi-avatar" style="background:linear-gradient(135deg,#f59e0b,#ef4444)">S</div>
+            <div>
+              <div class="testi-name">Sophie L.</div>
+              <div class="testi-role">Business Student · Internship at PwC</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial-card" id="testi-4">
+          <div class="testi-stars" aria-label="5 stars">★★★★★</div>
+          <blockquote>"As an international student, I wasn't sure my CV met UK standards. HireNova AI pointed out every issue, explained the 'why', and helped me rewrite it to match what UK employers expect."</blockquote>
+          <div class="testi-author">
+            <div class="testi-avatar" style="background:linear-gradient(135deg,#6366f1,#8b5cf6)">J</div>
+            <div>
+              <div class="testi-name">Jae-won P.</div>
+              <div class="testi-role">Masters Student · Graduate Scheme at Accenture</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== PRICING ===================== -->
+  <section class="pricing" id="pricing" aria-label="Pricing section">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-tag">Pricing</div>
+        <h2 class="section-title">Invest in your career for <span class="gradient-text">less than a coffee</span></h2>
+        <p class="section-sub">All plans include a 7-day free trial. No credit card required to start.</p>
+        <div class="billing-toggle" role="group" aria-label="Billing period">
+          <span id="toggle-month" class="toggle-opt active">Monthly</span>
+          <button class="toggle-switch" id="billing-toggle" aria-pressed="false" aria-label="Toggle annual billing">
+            <span class="toggle-knob"></span>
+          </button>
+          <span id="toggle-year" class="toggle-opt">Annual <span class="save-badge">Save 30%</span></span>
+        </div>
+      </div>
+
+      <div class="pricing-grid">
+        <!-- Free -->
+        <div class="pricing-card" id="price-free">
+          <div class="plan-name">Starter</div>
+          <div class="plan-price">
+            <span class="currency">£</span><span class="amount" data-monthly="0" data-annual="0">0</span>
+            <span class="period">/month</span>
+          </div>
+          <div class="plan-desc">Perfect for exploring and getting a first look at your CV's potential.</div>
+          <a href="trial.html" class="btn btn-outline btn-full" id="price-free-cta">Get Started Free</a>
+          <ul class="plan-features">
+            <li class="feat-yes"><i data-lucide="check"></i>1 CV analysis per month</li>
+            <li class="feat-yes"><i data-lucide="check"></i>Basic score &amp; summary</li>
+            <li class="feat-yes"><i data-lucide="check"></i>3 interview questions</li>
+            <li class="feat-no"><i data-lucide="minus"></i>Job match engine</li>
+            <li class="feat-no"><i data-lucide="minus"></i>Detailed keyword report</li>
+            <li class="feat-no"><i data-lucide="minus"></i>Unlimited practice sessions</li>
+            <li class="feat-no"><i data-lucide="minus"></i>Progress tracking</li>
+          </ul>
+        </div>
+
+        <!-- Pro -->
+        <div class="pricing-card popular" id="price-pro">
+          <div class="popular-badge">Most Popular</div>
+          <div class="plan-name">Pro</div>
+          <div class="plan-price">
+            <span class="currency">£</span><span class="amount" data-monthly="12" data-annual="8">12</span>
+            <span class="period">/month</span>
+          </div>
+          <div class="plan-desc">Everything you need to get hire-ready, faster.</div>
+          <a href="trial.html" class="btn btn-primary btn-full" id="price-pro-cta">Start Free Trial</a>
+          <ul class="plan-features">
+            <li class="feat-yes"><i data-lucide="check"></i>Unlimited CV analyses</li>
+            <li class="feat-yes"><i data-lucide="check"></i>Full section-by-section feedback</li>
+            <li class="feat-yes"><i data-lucide="check"></i>Job Match Engine — unlimited</li>
+            <li class="feat-yes"><i data-lucide="check"></i>Keyword &amp; ATS deep report</li>
+            <li class="feat-yes"><i data-lucide="check"></i>Unlimited interview practice</li>
+            <li class="feat-yes"><i data-lucide="check"></i>Progress dashboard</li>
+            <li class="feat-no"><i data-lucide="minus"></i>Priority support</li>
+          </ul>
+        </div>
+
+        <!-- Premium -->
+        <div class="pricing-card" id="price-premium">
+          <div class="plan-name">Premium</div>
+          <div class="plan-price">
+            <span class="currency">£</span><span class="amount" data-monthly="24" data-annual="17">24</span>
+            <span class="period">/month</span>
+          </div>
+          <div class="plan-desc">For serious applicants who want every competitive advantage.</div>
+          <a href="trial.html" class="btn btn-outline btn-full" id="price-premium-cta">Start Free Trial</a>
+          <ul class="plan-features">
+            <li class="feat-yes"><i data-lucide="check"></i>Everything in Pro</li>
+            <li class="feat-yes"><i data-lucide="check"></i>LinkedIn profile optimisation</li>
+            <li class="feat-yes"><i data-lucide="check"></i>Cover letter AI generator</li>
+            <li class="feat-yes"><i data-lucide="check"></i>Video interview simulation</li>
+            <li class="feat-yes"><i data-lucide="check"></i>1-on-1 career coach session/mo</li>
+            <li class="feat-yes"><i data-lucide="check"></i>Priority 24/7 support</li>
+            <li class="feat-yes"><i data-lucide="check"></i>Early access to new features</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pricing-footer">
+        <i data-lucide="shield-check"></i>
+        No credit card required · Cancel anytime · 7-day free trial on all paid plans
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== FAQ ===================== -->
+  <section class="faq" id="faq" aria-label="Frequently asked questions">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-tag">FAQ</div>
+        <h2 class="section-title">Common questions <span class="gradient-text">answered</span></h2>
+      </div>
+
+      <div class="faq-list" role="list">
+
+        <div class="faq-item" role="listitem">
+          <button class="faq-question" aria-expanded="false" id="faq-q1" aria-controls="faq-a1">
+            <span>Do I need to guarantee I'll get a job by using HireNova AI?</span>
+            <span class="faq-icon" aria-hidden="true"><i data-lucide="plus"></i></span>
+          </button>
+          <div class="faq-answer" id="faq-a1" role="region" aria-labelledby="faq-q1">
+            <p>No — and we'd never claim that. HireNova AI is a preparation and improvement tool. It helps you build a stronger CV, practise your interview technique, and enter opportunities feeling more ready and confident. The outcome of any application depends on many factors outside our control, but we're here to help you put your absolute best foot forward.</p>
+          </div>
+        </div>
+
+        <div class="faq-item" role="listitem">
+          <button class="faq-question" aria-expanded="false" id="faq-q2" aria-controls="faq-a2">
+            <span>What happens after my 7-day free trial?</span>
+            <span class="faq-icon" aria-hidden="true"><i data-lucide="plus"></i></span>
+          </button>
+          <div class="faq-answer" id="faq-a2" role="region" aria-labelledby="faq-q2">
+            <p>After your trial ends, you'll be asked if you'd like to continue with a paid plan. We'll send you a reminder 48 hours before your trial expires. You can cancel at any time — no locked-in contracts, ever.</p>
+          </div>
+        </div>
+
+        <div class="faq-item" role="listitem">
+          <button class="faq-question" aria-expanded="false" id="faq-q3" aria-controls="faq-a3">
+            <span>What types of jobs and industries does HireNova AI support?</span>
+            <span class="faq-icon" aria-hidden="true"><i data-lucide="plus"></i></span>
+          </button>
+          <div class="faq-answer" id="faq-a3" role="region" aria-labelledby="faq-q3">
+            <p>HireNova AI supports virtually every industry and role type — from marketing, engineering, and finance to healthcare, law, and the creative industries. Our AI is trained on millions of real job descriptions and CVs across sectors, so it understands what employers are looking for in your specific field.</p>
+          </div>
+        </div>
+
+        <div class="faq-item" role="listitem">
+          <button class="faq-question" aria-expanded="false" id="faq-q4" aria-controls="faq-a4">
+            <span>How does the AI interview practice work?</span>
+            <span class="faq-icon" aria-hidden="true"><i data-lucide="plus"></i></span>
+          </button>
+          <div class="faq-answer" id="faq-a4" role="region" aria-labelledby="faq-q4">
+            <p>You upload your CV and paste the job description you're targeting. Our AI generates relevant, realistic interview questions — competency-based, situational, and role-specific. You then answer in text (or voice on Premium), and the AI analyses your response for structure, relevance, and clarity, giving you a score and specific tips on what to improve.</p>
+          </div>
+        </div>
+
+        <div class="faq-item" role="listitem">
+          <button class="faq-question" aria-expanded="false" id="faq-q5" aria-controls="faq-a5">
+            <span>Is my CV data kept private and secure?</span>
+            <span class="faq-icon" aria-hidden="true"><i data-lucide="plus"></i></span>
+          </button>
+          <div class="faq-answer" id="faq-a5" role="region" aria-labelledby="faq-q5">
+            <p>Absolutely. Your data is encrypted in transit and at rest. We never share your CV or personal information with third parties. You can delete your data from your account at any time. We comply with UK GDPR regulations.</p>
+          </div>
+        </div>
+
+        <div class="faq-item" role="listitem">
+          <button class="faq-question" aria-expanded="false" id="faq-q6" aria-controls="faq-a6">
+            <span>Can I use HireNova AI if I'm an international student?</span>
+            <span class="faq-icon" aria-hidden="true"><i data-lucide="plus"></i></span>
+          </button>
+          <div class="faq-answer" id="faq-a6" role="region" aria-labelledby="faq-q6">
+            <p>Yes! We support CVs and job applications for the UK, US, Canada, Australia, and across Europe. Our system understands regional CV standards and will tailor its feedback accordingly. Select your target market when you sign up.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== SIGN UP / CONTACT ===================== -->
+  <section class="signup-section" id="signup" aria-label="Sign up section">
+    <div class="container">
+      <div class="signup-layout">
+        <div class="signup-content">
+          <div class="section-tag">Get Started Today</div>
+          <h2 class="section-title" style="color:white">Start your <span class="gradient-text-light">free trial</span> in 60 seconds</h2>
+          <p style="color:rgba(255,255,255,0.75); max-width:400px; line-height:1.7">Join 15,000+ students and graduates already improving their career prospects with HireNova AI. No credit card. No commitment. Just results.</p>
+          <ul class="signup-benefits">
+            <li><i data-lucide="check"></i> 7-day full Pro access — free</li>
+            <li><i data-lucide="check"></i> CV analysis in under 3 minutes</li>
+            <li><i data-lucide="check"></i> Cancel anytime, no questions asked</li>
+            <li><i data-lucide="check"></i> Trusted by top UK universities</li>
+          </ul>
+        </div>
+
+        <div class="signup-form-card">
+          <form class="signup-form" id="signup-form" novalidate aria-label="Free trial sign up form">
+            <h3 class="form-title">Create your free account</h3>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="first-name">First Name</label>
+                <input type="text" id="first-name" name="firstName" placeholder="e.g. Sarah" autocomplete="given-name" required aria-required="true" />
+                <span class="form-error" id="err-first-name" aria-live="polite"></span>
+              </div>
+              <div class="form-group">
+                <label for="last-name">Last Name</label>
+                <input type="text" id="last-name" name="lastName" placeholder="e.g. Johnson" autocomplete="family-name" required aria-required="true" />
+                <span class="form-error" id="err-last-name" aria-live="polite"></span>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="email">Email Address</label>
+              <input type="email" id="email" name="email" placeholder="you@example.com" autocomplete="email" required aria-required="true" />
+              <span class="form-error" id="err-email" aria-live="polite"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="career-stage">Career Stage</label>
+              <select id="career-stage" name="careerStage" required aria-required="true">
+                <option value="">Select your stage...</option>
+                <option value="student">Current Student</option>
+                <option value="graduate">Recent Graduate (0–2 yrs)</option>
+                <option value="early-career">Early Career (2–5 yrs)</option>
+                <option value="career-changer">Career Changer</option>
+              </select>
+              <span class="form-error" id="err-career-stage" aria-live="polite"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="password">Password</label>
+              <div class="password-wrap">
+                <input type="password" id="password" name="password" placeholder="At least 8 characters" autocomplete="new-password" required aria-required="true" />
+                <button type="button" class="toggle-pass" id="toggle-password" aria-label="Show or hide password">
+                  <svg id="eye-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                </button>
+              </div>
+              <div class="password-strength" id="pass-strength" aria-live="polite">
+                <div class="strength-bar"><div class="strength-fill" id="strength-fill"></div></div>
+                <span id="strength-label"></span>
+              </div>
+              <span class="form-error" id="err-password" aria-live="polite"></span>
+            </div>
+
+            <div class="form-check">
+              <input type="checkbox" id="terms" name="terms" required aria-required="true" />
+              <label for="terms">I agree to the <a href="terms.html" class="form-link" target="_blank">Terms of Service</a> and <a href="privacy.html" class="form-link" target="_blank">Privacy Policy</a></label>
+            </div>
+            <span class="form-error" id="err-terms" aria-live="polite"></span>
+
+            <button type="submit" class="btn btn-primary btn-full btn-submit" id="submit-btn">
+              <span id="btn-text">Start My Free Trial <i data-lucide="arrow-right" class="btn-icon"></i></span>
+              <span id="btn-loader" class="btn-loader" aria-hidden="true" hidden></span>
+            </button>
+
+            <p class="form-meta">No credit card required · Cancel anytime</p>
+          </form>
+
+          <!-- Success message -->
+          <div class="form-success" id="form-success" hidden aria-live="polite">
+            <div class="success-icon" aria-hidden="true"><i data-lucide="party-popper"></i></div>
+            <h3>You're in! Check your email</h3>
+            <p>We've sent a confirmation link to your inbox. Click it to activate your 7-day free Pro trial.</p>
+            <a href="#features" class="btn btn-primary">Explore Features</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="footer" role="contentinfo">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="#" class="logo" aria-label="HireNova AI Home">
+            <div class="logo-icon">
+              <svg width="24" height="24" viewBox="0 0 28 28" fill="none">
+                <path d="M14 2L24 8V20L14 26L4 20V8L14 2Z" fill="url(#logo-grad-f)"/>
+                <path d="M10 14L13 17L18 11" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <defs>
+                  <linearGradient id="logo-grad-f" x1="4" y1="2" x2="24" y2="26" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#3B82F6"/><stop offset="1" stop-color="#1E3A8A"/>
+                  </linearGradient>
+                </defs>
+              </svg>
+            </div>
+            <span class="logo-text">HireNova <span class="logo-shaviva-wrap">by <em class="logo-shaviva">Shaviva</em></span></span>
+          </a>
+          <p class="footer-tagline">Helping students and graduates get career-ready with AI-powered tools.</p>
+          <div class="social-links" aria-label="Social media links">
+            <a href="https://hirenovaai.my.canva.site/" class="social-link social-link-instagram" aria-label="HireNova on Instagram" target="_blank" rel="noopener noreferrer">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+                <path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/>
+                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+              </svg>
+            </a>
+          </div>
+          <p class="footer-follow"><a href="https://hirenovaai.my.canva.site/" target="_blank" rel="noopener noreferrer">Follow us on Instagram</a></p>
+        </div>
+
+        <div class="footer-col">
+          <h4 class="footer-heading">Product</h4>
+          <ul>
+            <li><a href="#features">Features</a></li>
+            <li><a href="#how-it-works">How It Works</a></li>
+            <li><a href="#pricing">Pricing</a></li>
+            <li><a href="#interview">Interview Coach</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4 class="footer-heading">Company</h4>
+          <ul>
+            <li><a href="#">About Us</a></li>
+            <li><a href="#">Blog</a></li>
+            <li><a href="#">Careers</a></li>
+            <li><a href="#">Press</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4 class="footer-heading">Legal</h4>
+          <ul>
+            <li><a href="privacy.html">Privacy Policy</a></li>
+            <li><a href="terms.html">Terms of Service</a></li>
+            <li><a href="#">Cookie Policy</a></li>
+            <li><a href="#">GDPR</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>© 2025 HireNova by Shaviva Ltd. All rights reserved. Registered in England &amp; Wales.</p>
+        <p>HireNova by Shaviva is a career preparation tool. We help you prepare — but we cannot guarantee employment outcomes.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Back to top -->
+  <button class="back-to-top" id="back-to-top" aria-label="Back to top" hidden>
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="18 15 12 9 6 15"/></svg>
+  </button>
+
+  <script src="script.js"></script>
+</body>
+</html>

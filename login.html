@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Log in to HireNova by Shaviva — your AI career coach for CV improvement and interview practice." />
+  <title>Log In — HireNova by Shaviva</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,600;1,700&family=Inter:wght@300;400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js" defer></script>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    /* ── AUTH LAYOUT ── */
+    body { min-height: 100vh; background: var(--gray-50); }
+
+    .auth-wrap {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      min-height: 100vh;
+    }
+
+    /* LEFT PANEL */
+    .auth-panel {
+      background: linear-gradient(160deg, var(--navy) 0%, #0f2460 50%, #1e3a8a 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 48px;
+      position: relative;
+      overflow: hidden;
+    }
+    .auth-panel::before {
+      content: '';
+      position: absolute;
+      top: -120px; right: -120px;
+      width: 500px; height: 500px;
+      background: radial-gradient(circle, rgba(99,102,241,.25), transparent 70%);
+      pointer-events: none;
+    }
+    .auth-panel::after {
+      content: '';
+      position: absolute;
+      bottom: -80px; left: -80px;
+      width: 400px; height: 400px;
+      background: radial-gradient(circle, rgba(59,130,246,.2), transparent 70%);
+      pointer-events: none;
+    }
+    .panel-content { position: relative; z-index: 2; }
+
+    .panel-logo { margin-bottom: 60px; }
+
+    .panel-headline {
+      font-family: var(--font-head);
+      font-size: clamp(1.8rem, 3vw, 2.6rem);
+      font-weight: 800;
+      color: var(--white);
+      line-height: 1.2;
+      margin-bottom: 20px;
+    }
+    .panel-sub {
+      font-size: 1rem;
+      color: rgba(255,255,255,.7);
+      line-height: 1.75;
+      max-width: 380px;
+    }
+
+    .panel-stats {
+      display: flex;
+      gap: 32px;
+      margin-top: 48px;
+    }
+    .p-stat-num {
+      font-family: var(--font-head);
+      font-size: 2rem;
+      font-weight: 900;
+      color: var(--white);
+    }
+    .p-stat-label {
+      font-size: .8rem;
+      color: rgba(255,255,255,.55);
+      margin-top: 2px;
+    }
+
+    .panel-testimonial {
+      position: relative;
+      z-index: 2;
+      background: rgba(255,255,255,.07);
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: var(--radius-xl);
+      padding: 28px;
+      backdrop-filter: blur(12px);
+    }
+    .panel-testi-text {
+      font-size: .9rem;
+      color: rgba(255,255,255,.85);
+      font-style: italic;
+      line-height: 1.7;
+      margin-bottom: 16px;
+    }
+    .panel-testi-author {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .panel-avatar {
+      width: 40px; height: 40px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #10b981, #3b82f6);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      color: white;
+      font-size: 15px;
+    }
+    .panel-testi-name { font-weight: 700; color: var(--white); font-size: .875rem; }
+    .panel-testi-role { font-size: .78rem; color: rgba(255,255,255,.5); margin-top: 2px; }
+
+    /* RIGHT PANEL */
+    .auth-form-side {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 48px 40px;
+      background: var(--white);
+      overflow-y: auto;
+    }
+
+    .auth-form-card {
+      width: 100%;
+      max-width: 440px;
+    }
+
+    .auth-header { margin-bottom: 36px; }
+    .auth-title {
+      font-family: var(--font-head);
+      font-size: 1.75rem;
+      font-weight: 800;
+      color: var(--gray-900);
+      margin-bottom: 8px;
+    }
+    .auth-subtitle { font-size: .95rem; color: var(--gray-500); }
+    .auth-subtitle a { color: var(--blue-600); font-weight: 600; }
+    .auth-subtitle a:hover { text-decoration: underline; }
+
+    /* Social buttons */
+    .social-auth { display: flex; flex-direction: column; gap: 12px; margin-bottom: 28px; }
+    .btn-social {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      padding: 13px 20px;
+      border: 1.5px solid var(--gray-200);
+      border-radius: var(--radius-full);
+      font-size: .9rem;
+      font-weight: 600;
+      color: var(--gray-700);
+      background: var(--white);
+      cursor: pointer;
+      transition: all var(--transition);
+      font-family: var(--font-body);
+    }
+    .btn-social:hover {
+      border-color: var(--blue-400);
+      background: var(--blue-50);
+      color: var(--blue-700);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
+    .btn-social svg { flex-shrink: 0; }
+
+    .divider {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+    .divider::before, .divider::after {
+      content: '';
+      flex: 1;
+      height: 1.5px;
+      background: var(--gray-200);
+    }
+    .divider span { font-size: .8rem; color: var(--gray-400); font-weight: 500; white-space: nowrap; }
+
+    /* Login form */
+    .login-form { display: flex; flex-direction: column; gap: 0; }
+
+    .forgot-wrap {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+    .forgot-wrap label { font-size: .85rem; font-weight: 600; color: var(--gray-700); }
+    .forgot-link {
+      font-size: .8rem;
+      color: var(--blue-600);
+      font-weight: 600;
+      transition: opacity var(--transition);
+    }
+    .forgot-link:hover { opacity: .75; text-decoration: underline; }
+
+    .btn-login {
+      margin-top: 8px;
+      padding: 15px;
+      font-size: 1rem;
+    }
+
+    .auth-footer-note {
+      text-align: center;
+      margin-top: 24px;
+      font-size: .82rem;
+      color: var(--gray-400);
+      line-height: 1.6;
+    }
+    .auth-footer-note a { color: var(--blue-600); }
+
+    .remember-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 4px 0 16px;
+    }
+    .remember-wrap input { accent-color: var(--blue-500); }
+    .remember-wrap label { font-size: .85rem; color: var(--gray-600); }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .auth-wrap { grid-template-columns: 1fr; }
+      .auth-panel { display: none; }
+      .auth-form-side { padding: 32px 20px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Minimal Navbar -->
+  <div class="auth-wrap">
+
+    <!-- LEFT BRAND PANEL -->
+    <div class="auth-panel">
+      <div class="panel-content">
+        <div class="panel-logo">
+          <a href="index.html" class="logo" aria-label="HireNova AI Home">
+            <div class="logo-icon">
+              <svg width="24" height="24" viewBox="0 0 28 28" fill="none">
+                <path d="M14 2L24 8V20L14 26L4 20V8L14 2Z" fill="url(#lg1)"/>
+                <path d="M10 14L13 17L18 11" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <defs><linearGradient id="lg1" x1="4" y1="2" x2="24" y2="26" gradientUnits="userSpaceOnUse"><stop stop-color="#3B82F6"/><stop offset="1" stop-color="#1E3A8A"/></linearGradient></defs>
+              </svg>
+            </div>
+            <span class="logo-text">HireNova <span class="logo-shaviva-wrap">by <em class="logo-shaviva">Shaviva</em></span></span>
+          </a>
+        </div>
+
+        <h1 class="panel-headline">Welcome back.<br/>Your career<br/>journey continues.</h1>
+        <p class="panel-sub">Thousands of students and graduates are improving their CVs and acing interviews right now. Pick up where you left off.</p>
+
+        <div class="panel-stats">
+          <div>
+            <div class="p-stat-num">15K+</div>
+            <div class="p-stat-label">Active users</div>
+          </div>
+          <div>
+            <div class="p-stat-num">91%</div>
+            <div class="p-stat-label">Avg CV score gain</div>
+          </div>
+          <div>
+            <div class="p-stat-num">4.9★</div>
+            <div class="p-stat-label">User rating</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel-testimonial">
+        <div class="panel-testi-text">"I used HireNova AI every day for two weeks before my Deloitte interview. The AI coach was more helpful than any book I'd read."</div>
+        <div class="panel-testi-author">
+          <div class="panel-avatar">A</div>
+          <div>
+            <div class="panel-testi-name">Amara K.</div>
+            <div class="panel-testi-role">HR Graduate · Deloitte</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT FORM PANEL -->
+    <div class="auth-form-side">
+      <div class="auth-form-card">
+        <div class="auth-header">
+          <h2 class="auth-title">Log in to your account</h2>
+          <p class="auth-subtitle">
+            Don't have an account? <a href="trial.html">Start your free trial</a>
+          </p>
+        </div>
+
+        <!-- Social Login -->
+        <div class="social-auth">
+          <button class="btn-social" id="google-login" type="button">
+            <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+              <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+              <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+              <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/>
+              <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>
+            </svg>
+            Continue with Google
+          </button>
+          <button class="btn-social" id="linkedin-login" type="button">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="#0A66C2" aria-hidden="true">
+              <path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/>
+              <circle cx="4" cy="4" r="2"/>
+            </svg>
+            Continue with LinkedIn
+          </button>
+        </div>
+
+        <div class="divider"><span>or log in with email</span></div>
+
+        <!-- Login Form -->
+        <form class="login-form" id="login-form" novalidate>
+          <div class="form-group">
+            <label for="login-email">Email Address</label>
+            <input type="email" id="login-email" name="email" placeholder="you@example.com" autocomplete="email" required aria-required="true" />
+            <span class="form-error" id="err-login-email" aria-live="polite"></span>
+          </div>
+
+          <div class="form-group">
+            <div class="forgot-wrap">
+              <label for="login-password">Password</label>
+              <a href="#" class="forgot-link" id="forgot-pw">Forgot password?</a>
+            </div>
+            <div class="password-wrap">
+              <input type="password" id="login-password" name="password" placeholder="Your password" autocomplete="current-password" required aria-required="true" />
+              <button type="button" class="toggle-pass" id="toggle-login-pass" aria-label="Show or hide password">
+                <svg id="eye-icon-login" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+              </button>
+            </div>
+            <span class="form-error" id="err-login-password" aria-live="polite"></span>
+          </div>
+
+          <div class="remember-wrap">
+            <input type="checkbox" id="remember-me" name="remember" />
+            <label for="remember-me">Remember me for 30 days</label>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-full btn-login" id="login-btn">
+            <span id="login-btn-text">Log In</span>
+            <span id="login-loader" class="btn-loader" hidden aria-hidden="true"></span>
+          </button>
+        </form>
+
+        <!-- Forgot Password Inline -->
+        <div id="forgot-panel" hidden style="margin-top:16px; background:var(--blue-50); border:1.5px solid var(--blue-200); border-radius:var(--radius-lg); padding:20px;">
+          <div style="font-weight:700; color:var(--gray-900); margin-bottom:8px;">Reset your password</div>
+          <p style="font-size:.875rem; color:var(--gray-500); margin-bottom:16px;">Enter your email and we'll send a reset link within 60 seconds.</p>
+          <div class="form-group" style="margin-bottom:12px;">
+            <input type="email" id="reset-email" placeholder="your@email.com" style="width:100%" />
+          </div>
+          <button class="btn btn-primary" style="width:100%; padding:12px;" id="send-reset-btn">Send Reset Link</button>
+          <div id="reset-success" hidden style="text-align:center; margin-top:12px; color:var(--green); font-size:.875rem; font-weight:600;">
+            Check your inbox — link sent!
+          </div>
+        </div>
+
+        <p class="auth-footer-note">
+          By logging in you agree to our <a href="terms.html">Terms of Service</a> and <a href="privacy.html">Privacy Policy</a>.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      if (window.lucide) lucide.createIcons();
+
+      // Password toggle
+      const passInput = document.getElementById('login-password');
+      const passToggle = document.getElementById('toggle-login-pass');
+      passToggle?.addEventListener('click', () => {
+        const isText = passInput.type === 'text';
+        passInput.type = isText ? 'password' : 'text';
+        document.getElementById('eye-icon-login').innerHTML = isText
+          ? '<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>'
+          : '<path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/>';
+      });
+
+      // Forgot password toggle
+      const forgotBtn = document.getElementById('forgot-pw');
+      const forgotPanel = document.getElementById('forgot-panel');
+      forgotBtn?.addEventListener('click', e => {
+        e.preventDefault();
+        forgotPanel.hidden = !forgotPanel.hidden;
+      });
+
+      // Reset submit
+      document.getElementById('send-reset-btn')?.addEventListener('click', () => {
+        const email = document.getElementById('reset-email').value;
+        if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+          document.getElementById('reset-email').style.borderColor = 'var(--red)';
+          return;
+        }
+        document.getElementById('send-reset-btn').disabled = true;
+        document.getElementById('send-reset-btn').textContent = 'Sending…';
+        setTimeout(() => {
+          document.getElementById('reset-success').hidden = false;
+          document.getElementById('send-reset-btn').hidden = true;
+        }, 1200);
+      });
+
+      // Form validation + submit
+      const form = document.getElementById('login-form');
+      form?.addEventListener('submit', e => {
+        e.preventDefault();
+        const email = document.getElementById('login-email');
+        const pass  = document.getElementById('login-password');
+        let valid = true;
+
+        const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value);
+        document.getElementById('err-login-email').textContent = emailOk ? '' : 'Please enter a valid email.';
+        email.classList.toggle('error', !emailOk);
+        if (!emailOk) valid = false;
+
+        const passOk = pass.value.length >= 6;
+        document.getElementById('err-login-password').textContent = passOk ? '' : 'Please enter your password.';
+        pass.classList.toggle('error', !passOk);
+        if (!passOk) valid = false;
+
+        if (!valid) return;
+
+        const btn = document.getElementById('login-btn');
+        document.getElementById('login-btn-text').hidden = true;
+        document.getElementById('login-loader').hidden = false;
+        btn.disabled = true;
+
+        setTimeout(() => {
+          // Redirect to dashboard (placeholder)
+          alert('Login successful! Redirecting to your dashboard…');
+          btn.disabled = false;
+          document.getElementById('login-btn-text').hidden = false;
+          document.getElementById('login-loader').hidden = true;
+        }, 1600);
+      });
+
+      // Social demo
+      ['google-login','linkedin-login'].forEach(id => {
+        document.getElementById(id)?.addEventListener('click', () => {
+          alert('Social login would connect here in the live app.');
+        });
+      });
+    });
+  </script>
+</body>
+</html>

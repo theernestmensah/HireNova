@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="HireNova by Shaviva Privacy Policy — how we collect, use, and protect your personal data in compliance with UK GDPR." />
+  <title>Privacy Policy — HireNova by Shaviva</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,600;1,700&family=Inter:wght@300;400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js" defer></script>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    body { background: var(--gray-50); }
+
+    /* Sticky Nav */
+    .legal-nav {
+      background: rgba(255,255,255,.95);
+      backdrop-filter: blur(12px);
+      border-bottom: 1.5px solid var(--gray-200);
+      height: 64px;
+      display: flex;
+      align-items: center;
+      padding: 0 24px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      justify-content: space-between;
+    }
+    .legal-nav-back {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: .875rem;
+      color: var(--blue-600);
+      font-weight: 600;
+      transition: opacity var(--transition);
+    }
+    .legal-nav-back:hover { opacity: .75; }
+    .legal-nav-back i[data-lucide] { width: 16px; height: 16px; }
+
+    /* Hero banner */
+    .legal-hero {
+      background: linear-gradient(160deg, var(--navy) 0%, #0f2460 60%, #1e3a8a 100%);
+      padding: 64px 24px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .legal-hero::before {
+      content: '';
+      position: absolute;
+      top: -80px; left: 50%;
+      transform: translateX(-50%);
+      width: 600px; height: 300px;
+      background: radial-gradient(circle, rgba(99,102,241,.25), transparent 70%);
+      pointer-events: none;
+    }
+    .legal-hero-title {
+      font-family: var(--font-head);
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      font-weight: 900;
+      color: var(--white);
+      margin-bottom: 12px;
+      position: relative;
+    }
+    .legal-hero-sub {
+      font-size: .95rem;
+      color: rgba(255,255,255,.65);
+      position: relative;
+    }
+
+    /* Layout */
+    .legal-layout {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 56px 24px 80px;
+      display: grid;
+      grid-template-columns: 240px 1fr;
+      gap: 56px;
+      align-items: start;
+    }
+
+    /* Sidebar TOC */
+    .legal-toc {
+      position: sticky;
+      top: 84px;
+      background: var(--white);
+      border: 1.5px solid var(--gray-200);
+      border-radius: var(--radius-xl);
+      padding: 24px;
+    }
+    .toc-title {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .1em;
+      color: var(--gray-400);
+      margin-bottom: 16px;
+    }
+    .toc-list { display: flex; flex-direction: column; gap: 4px; }
+    .toc-link {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      font-size: .8rem;
+      font-weight: 500;
+      color: var(--gray-600);
+      transition: all var(--transition);
+    }
+    .toc-link:hover, .toc-link.active-toc {
+      background: var(--blue-50);
+      color: var(--blue-600);
+    }
+    .toc-num {
+      width: 20px; height: 20px;
+      background: var(--gray-100);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .toc-link.active-toc .toc-num { background: var(--blue-500); color: white; }
+
+    /* Content */
+    .legal-content { min-width: 0; }
+
+    .legal-section {
+      background: var(--white);
+      border: 1.5px solid var(--gray-200);
+      border-radius: var(--radius-xl);
+      padding: 36px 40px;
+      margin-bottom: 20px;
+      scroll-margin-top: 84px;
+      transition: border-color var(--transition);
+    }
+    .legal-section:hover { border-color: var(--blue-200); }
+
+    .legal-section-num {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--blue-50);
+      color: var(--blue-600);
+      font-size: 12px;
+      font-weight: 700;
+      border-radius: var(--radius-full);
+      padding: 4px 12px;
+      margin-bottom: 14px;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+    }
+    .legal-section h2 {
+      font-family: var(--font-head);
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--gray-900);
+      margin-bottom: 16px;
+    }
+    .legal-section p, .legal-section li {
+      font-size: .9rem;
+      color: var(--gray-600);
+      line-height: 1.8;
+      margin-bottom: 12px;
+    }
+    .legal-section h3 {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--gray-800);
+      margin: 20px 0 8px;
+    }
+    .legal-section ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .legal-section ul li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 0;
+    }
+    .legal-section ul li::before {
+      content: '';
+      width: 6px; height: 6px;
+      background: var(--blue-500);
+      border-radius: 50%;
+      flex-shrink: 0;
+      margin-top: 8px;
+    }
+    .legal-section a { color: var(--blue-600); text-decoration: underline; }
+
+    .legal-callout {
+      background: var(--blue-50);
+      border: 1.5px solid var(--blue-200);
+      border-radius: var(--radius-lg);
+      padding: 16px 20px;
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      margin: 16px 0;
+      font-size: .875rem;
+      color: var(--blue-800);
+      line-height: 1.6;
+    }
+    .legal-callout i[data-lucide] { width: 18px; height: 18px; stroke: var(--blue-600); flex-shrink: 0; margin-top: 1px; }
+
+    /* Contact box */
+    .contact-box {
+      background: linear-gradient(135deg, var(--navy), #0f2460);
+      border-radius: var(--radius-xl);
+      padding: 40px;
+      text-align: center;
+      margin-top: 24px;
+      color: var(--white);
+    }
+    .contact-box h3 { font-family: var(--font-head); font-size: 1.2rem; font-weight: 800; margin-bottom: 10px; }
+    .contact-box p { font-size: .875rem; color: rgba(255,255,255,.7); margin-bottom: 20px; }
+    .contact-box a { color: #93c5fd; text-decoration: underline; }
+
+    @media (max-width: 800px) {
+      .legal-layout { grid-template-columns: 1fr; gap: 32px; padding: 32px 20px; }
+      .legal-toc { position: static; }
+      .legal-section { padding: 24px 20px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Nav -->
+  <nav class="legal-nav" aria-label="Page navigation">
+    <a href="index.html" class="legal-nav-back">
+      <i data-lucide="arrow-left"></i> Back to HireNova AI
+    </a>
+    <span style="font-size:.8rem;color:var(--gray-400);">Last updated: 24 April 2025</span>
+  </nav>
+
+  <!-- Hero -->
+  <div class="legal-hero" aria-label="Privacy Policy header">
+    <div class="section-tag" style="margin-bottom:16px;">Legal</div>
+    <h1 class="legal-hero-title">Privacy Policy</h1>
+    <p class="legal-hero-sub">How we collect, use, and protect your personal data — in plain English.</p>
+  </div>
+
+  <!-- Content -->
+  <div class="legal-layout">
+
+    <!-- TOC -->
+    <aside class="legal-toc" aria-label="Table of contents">
+      <div class="toc-title">Contents</div>
+      <nav class="toc-list">
+        <a href="#s1" class="toc-link"><span class="toc-num">1</span> Overview</a>
+        <a href="#s2" class="toc-link"><span class="toc-num">2</span> Data We Collect</a>
+        <a href="#s3" class="toc-link"><span class="toc-num">3</span> How We Use It</a>
+        <a href="#s4" class="toc-link"><span class="toc-num">4</span> Data Sharing</a>
+        <a href="#s5" class="toc-link"><span class="toc-num">5</span> Data Storage</a>
+        <a href="#s6" class="toc-link"><span class="toc-num">6</span> Your Rights</a>
+        <a href="#s7" class="toc-link"><span class="toc-num">7</span> Cookies</a>
+        <a href="#s8" class="toc-link"><span class="toc-num">8</span> Children</a>
+        <a href="#s9" class="toc-link"><span class="toc-num">9</span> Changes</a>
+        <a href="#s10" class="toc-link"><span class="toc-num">10</span> Contact Us</a>
+      </nav>
+    </aside>
+
+    <!-- Sections -->
+    <main class="legal-content">
+
+      <section class="legal-section" id="s1" aria-labelledby="s1-h">
+        <span class="legal-section-num">Section 1</span>
+        <h2 id="s1-h">Overview</h2>
+        <p>HireNova AI Ltd ("HireNova AI", "we", "us", "our") is committed to protecting your privacy. This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you visit our website and use our services.</p>
+        <p>We are registered in England and Wales and operate in compliance with the UK General Data Protection Regulation (UK GDPR) and the Data Protection Act 2018. We act as the data controller for your personal information.</p>
+        <div class="legal-callout">
+          <i data-lucide="info"></i>
+          <span>We will never sell your personal data to third parties. Your CV content, career goals, and personal information are yours and are never shared for commercial advertising purposes.</span>
+        </div>
+      </section>
+
+      <section class="legal-section" id="s2" aria-labelledby="s2-h">
+        <span class="legal-section-num">Section 2</span>
+        <h2 id="s2-h">Data We Collect</h2>
+        <h3>Information you provide directly</h3>
+        <ul>
+          <li>Account information: name, email address, password (stored as a one-way hash)</li>
+          <li>Career information: career stage, target industry, location preferences</li>
+          <li>CV content: the text of CVs you upload or create within the platform</li>
+          <li>Interview responses: text answers submitted during AI interview practice sessions</li>
+          <li>Payment information: processed securely via Stripe; we never store card numbers directly</li>
+        </ul>
+        <h3>Information collected automatically</h3>
+        <ul>
+          <li>Usage data: pages visited, features used, session duration, and click patterns</li>
+          <li>Device data: browser type, operating system, IP address, and device identifiers</li>
+          <li>Cookies and similar tracking technologies (see Section 7)</li>
+        </ul>
+      </section>
+
+      <section class="legal-section" id="s3" aria-labelledby="s3-h">
+        <span class="legal-section-num">Section 3</span>
+        <h2 id="s3-h">How We Use Your Data</h2>
+        <p>We use your personal data only for the following purposes, each based on a lawful legal basis:</p>
+        <ul>
+          <li><strong>Service delivery:</strong> To provide CV analysis, job matching, and interview coaching features that you have subscribed to</li>
+          <li><strong>Account management:</strong> To create and manage your user account, process subscriptions, and send transactional communications</li>
+          <li><strong>AI model improvement:</strong> Anonymised, aggregated data may be used to improve the performance of our AI models; individually identifiable CV content is not used for this purpose without explicit consent</li>
+          <li><strong>Customer support:</strong> To respond to your enquiries and resolve issues</li>
+          <li><strong>Legal compliance:</strong> To comply with applicable laws and respond to lawful requests</li>
+          <li><strong>Security:</strong> To detect, prevent, and address fraud and technical issues</li>
+        </ul>
+        <p>We will never use your data for purposes that are incompatible with those described above without first seeking your consent.</p>
+      </section>
+
+      <section class="legal-section" id="s4" aria-labelledby="s4-h">
+        <span class="legal-section-num">Section 4</span>
+        <h2 id="s4-h">Data Sharing &amp; Third Parties</h2>
+        <p>We do not sell, trade, or otherwise transfer your personal data to outside parties for commercial purposes. We may share data with the following categories of trusted third parties, strictly for operating the platform:</p>
+        <ul>
+          <li><strong>Cloud infrastructure:</strong> Encrypted data storage and hosting services (e.g., AWS, Google Cloud)</li>
+          <li><strong>Payment processing:</strong> Stripe for secure subscription billing</li>
+          <li><strong>Analytics:</strong> Aggregated, anonymised analytics to understand how the platform is used</li>
+          <li><strong>Email communications:</strong> Transactional email providers (e.g., confirmation emails)</li>
+          <li><strong>AI providers:</strong> Large language model APIs for powering feedback features, with strict data processing agreements in place</li>
+        </ul>
+        <p>All third-party processors are bound by data processing agreements that restrict how they may use your data, requiring them to comply with applicable data protection laws.</p>
+        <div class="legal-callout">
+          <i data-lucide="shield-check"></i>
+          <span>We never share your CV or personal information with employers, recruiters, or job boards without your explicit action and consent.</span>
+        </div>
+      </section>
+
+      <section class="legal-section" id="s5" aria-labelledby="s5-h">
+        <span class="legal-section-num">Section 5</span>
+        <h2 id="s5-h">Data Storage &amp; Security</h2>
+        <p>Your data is stored on secure servers within the UK and European Economic Area (EEA). We implement appropriate technical and organisational measures to protect your personal data, including:</p>
+        <ul>
+          <li>TLS/SSL encryption for all data in transit</li>
+          <li>AES-256 encryption for data at rest</li>
+          <li>Bcrypt hashing for all stored passwords</li>
+          <li>Role-based access controls limiting employee access to data</li>
+          <li>Regular security audits and penetration testing</li>
+        </ul>
+        <p>We retain your personal data for as long as your account is active, or as needed to provide the services. If you close your account, we will delete your personal data within 30 days, except where we are required to retain it by law.</p>
+      </section>
+
+      <section class="legal-section" id="s6" aria-labelledby="s6-h">
+        <span class="legal-section-num">Section 6</span>
+        <h2 id="s6-h">Your Rights (UK GDPR)</h2>
+        <p>Under UK GDPR, you have the following rights regarding your personal data:</p>
+        <ul>
+          <li><strong>Right of access:</strong> Request a copy of the personal data we hold about you</li>
+          <li><strong>Right to rectification:</strong> Correct inaccurate or incomplete personal data</li>
+          <li><strong>Right to erasure ("right to be forgotten"):</strong> Request deletion of your personal data</li>
+          <li><strong>Right to restrict processing:</strong> Request that we limit how we use your data</li>
+          <li><strong>Right to data portability:</strong> Receive your data in a structured, machine-readable format</li>
+          <li><strong>Right to object:</strong> Object to certain types of processing, including direct marketing</li>
+          <li><strong>Rights relating to automated decisions:</strong> Not be subject to solely automated decisions that significantly affect you</li>
+        </ul>
+        <p>To exercise any of these rights, contact us at <a href="mailto:privacy@hirenova.ai">privacy@hirenova.ai</a>. We will respond within 30 days. You also have the right to lodge a complaint with the Information Commissioner's Office (ICO) at <a href="https://ico.org.uk" target="_blank" rel="noopener">ico.org.uk</a>.</p>
+      </section>
+
+      <section class="legal-section" id="s7" aria-labelledby="s7-h">
+        <span class="legal-section-num">Section 7</span>
+        <h2 id="s7-h">Cookies</h2>
+        <p>We use cookies and similar tracking technologies to enhance your experience. These fall into the following categories:</p>
+        <ul>
+          <li><strong>Strictly necessary:</strong> Required for authentication, security, and core platform functionality</li>
+          <li><strong>Functional:</strong> Remember your preferences (e.g., dark mode, saved settings)</li>
+          <li><strong>Analytics:</strong> Anonymised data to understand how users interact with the platform (opt-out available)</li>
+        </ul>
+        <p>We do not use third-party advertising cookies. You can manage cookie preferences via your browser settings or our Cookie Preference Centre, accessible in the footer of the website.</p>
+      </section>
+
+      <section class="legal-section" id="s8" aria-labelledby="s8-h">
+        <span class="legal-section-num">Section 8</span>
+        <h2 id="s8-h">Children's Privacy</h2>
+        <p>HireNova AI is intended for users aged 16 and over. We do not knowingly collect personal data from children under 16. If you believe a child under 16 has provided us with personal data, please contact us immediately at <a href="mailto:privacy@hirenova.ai">privacy@hirenova.ai</a> and we will take steps to delete that information.</p>
+      </section>
+
+      <section class="legal-section" id="s9" aria-labelledby="s9-h">
+        <span class="legal-section-num">Section 9</span>
+        <h2 id="s9-h">Changes to This Policy</h2>
+        <p>We may update this Privacy Policy from time to time to reflect changes to our practices or for legal, regulatory, or operational reasons. We will notify you of any material changes by email or via a prominent notice on our website at least 14 days before the change takes effect.</p>
+        <p>The "Last updated" date at the top of this page indicates when this policy was most recently revised. Continued use of the platform after any changes constitutes your acceptance of the updated policy.</p>
+      </section>
+
+      <section class="legal-section" id="s10" aria-labelledby="s10-h">
+        <span class="legal-section-num">Section 10</span>
+        <h2 id="s10-h">Contact Us</h2>
+        <p>If you have any questions, concerns, or requests regarding this Privacy Policy or our data practices, please contact our Data Protection team:</p>
+
+        <div class="contact-box">
+          <h3>HireNova AI — Privacy Team</h3>
+          <p>We aim to respond to all enquiries within 5 working days and all formal data subject requests within 30 calendar days.</p>
+          <a href="mailto:privacy@hirenova.ai">privacy@hirenova.ai</a><br/><br/>
+          <a href="index.html" class="btn btn-outline" style="color:white; border-color:rgba(255,255,255,.3); margin-top:8px;">Return to Homepage</a>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Footer -->
+  <footer style="background:var(--gray-900); color:var(--gray-500); text-align:center; padding:28px 24px; font-size:.8rem; line-height:1.8;">
+    <p>© 2025 HireNova by Shaviva Ltd. All rights reserved. Registered in England &amp; Wales.</p>
+    <p style="margin-top:6px;">
+      <a href="index.html" style="color:var(--gray-400);">Home</a> ·
+      <a href="terms.html" style="color:var(--gray-400);">Terms of Service</a> ·
+      <a href="privacy.html" style="color:var(--gray-400);">Privacy Policy</a>
+    </p>
+  </footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      if (window.lucide) lucide.createIcons();
+
+      // Active TOC link on scroll
+      const sections = document.querySelectorAll('.legal-section');
+      const tocLinks = document.querySelectorAll('.toc-link');
+
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            tocLinks.forEach(l => l.classList.remove('active-toc'));
+            const active = document.querySelector(`.toc-link[href="#${entry.target.id}"]`);
+            if (active) {
+              active.classList.add('active-toc');
+              active.querySelector('.toc-num').style.background = 'var(--blue-500)';
+              active.querySelector('.toc-num').style.color = 'white';
+            }
+          }
+        });
+      }, { threshold: 0.4, rootMargin: '0px 0px -50% 0px' });
+
+      sections.forEach(s => io.observe(s));
+    });
+  </script>
+</body>
+</html>

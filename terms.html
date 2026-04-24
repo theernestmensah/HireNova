@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="HireNova by Shaviva Terms of Service — the rules governing your use of our AI career platform." />
+  <title>Terms of Service — HireNova by Shaviva</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,600;1,700&family=Inter:wght@300;400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js" defer></script>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    body { background: var(--gray-50); }
+
+    .legal-nav {
+      background: rgba(255,255,255,.95);
+      backdrop-filter: blur(12px);
+      border-bottom: 1.5px solid var(--gray-200);
+      height: 64px;
+      display: flex;
+      align-items: center;
+      padding: 0 24px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      justify-content: space-between;
+    }
+    .legal-nav-back {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: .875rem;
+      color: var(--blue-600);
+      font-weight: 600;
+      transition: opacity var(--transition);
+    }
+    .legal-nav-back:hover { opacity: .75; }
+    .legal-nav-back i[data-lucide] { width: 16px; height: 16px; }
+
+    .legal-hero {
+      background: linear-gradient(160deg, #0d1b3e 0%, #0f2460 60%, #1e3a8a 100%);
+      padding: 64px 24px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .legal-hero::before {
+      content: '';
+      position: absolute;
+      top: -80px; left: 50%;
+      transform: translateX(-50%);
+      width: 600px; height: 300px;
+      background: radial-gradient(circle, rgba(139,92,246,.2), transparent 70%);
+      pointer-events: none;
+    }
+    .legal-hero-title {
+      font-family: var(--font-head);
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      font-weight: 900;
+      color: var(--white);
+      margin-bottom: 12px;
+      position: relative;
+    }
+    .legal-hero-sub {
+      font-size: .95rem;
+      color: rgba(255,255,255,.65);
+      position: relative;
+    }
+
+    .legal-layout {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 56px 24px 80px;
+      display: grid;
+      grid-template-columns: 240px 1fr;
+      gap: 56px;
+      align-items: start;
+    }
+
+    .legal-toc {
+      position: sticky;
+      top: 84px;
+      background: var(--white);
+      border: 1.5px solid var(--gray-200);
+      border-radius: var(--radius-xl);
+      padding: 24px;
+    }
+    .toc-title {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .1em;
+      color: var(--gray-400);
+      margin-bottom: 16px;
+    }
+    .toc-list { display: flex; flex-direction: column; gap: 4px; }
+    .toc-link {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      font-size: .8rem;
+      font-weight: 500;
+      color: var(--gray-600);
+      transition: all var(--transition);
+    }
+    .toc-link:hover, .toc-link.active-toc { background: var(--blue-50); color: var(--blue-600); }
+    .toc-num {
+      width: 20px; height: 20px;
+      background: var(--gray-100);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10px;
+      font-weight: 700;
+      flex-shrink: 0;
+      transition: all var(--transition);
+    }
+    .toc-link.active-toc .toc-num { background: var(--blue-500); color: white; }
+
+    .legal-content { min-width: 0; }
+
+    .legal-section {
+      background: var(--white);
+      border: 1.5px solid var(--gray-200);
+      border-radius: var(--radius-xl);
+      padding: 36px 40px;
+      margin-bottom: 20px;
+      scroll-margin-top: 84px;
+      transition: border-color var(--transition);
+    }
+    .legal-section:hover { border-color: var(--blue-200); }
+    .legal-section-num {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--blue-50);
+      color: var(--blue-600);
+      font-size: 12px;
+      font-weight: 700;
+      border-radius: var(--radius-full);
+      padding: 4px 12px;
+      margin-bottom: 14px;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+    }
+    .legal-section h2 {
+      font-family: var(--font-head);
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--gray-900);
+      margin-bottom: 16px;
+    }
+    .legal-section h3 {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--gray-800);
+      margin: 20px 0 8px;
+    }
+    .legal-section p, .legal-section li {
+      font-size: .9rem;
+      color: var(--gray-600);
+      line-height: 1.8;
+      margin-bottom: 10px;
+    }
+    .legal-section ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .legal-section ul li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 0;
+    }
+    .legal-section ul li::before {
+      content: '';
+      width: 6px; height: 6px;
+      background: var(--blue-500);
+      border-radius: 50%;
+      flex-shrink: 0;
+      margin-top: 8px;
+    }
+    .legal-section a { color: var(--blue-600); text-decoration: underline; }
+
+    .legal-callout {
+      background: var(--blue-50);
+      border: 1.5px solid var(--blue-200);
+      border-radius: var(--radius-lg);
+      padding: 16px 20px;
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      margin: 16px 0;
+      font-size: .875rem;
+      color: var(--blue-800);
+      line-height: 1.6;
+    }
+    .legal-callout i[data-lucide] { width: 18px; height: 18px; stroke: var(--blue-600); flex-shrink: 0; margin-top: 1px; }
+
+    .legal-warning {
+      background: #fff7ed;
+      border: 1.5px solid #fed7aa;
+      border-radius: var(--radius-lg);
+      padding: 16px 20px;
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      margin: 16px 0;
+      font-size: .875rem;
+      color: #9a3412;
+      line-height: 1.6;
+    }
+    .legal-warning i[data-lucide] { width: 18px; height: 18px; stroke: #c2410c; flex-shrink: 0; margin-top: 1px; }
+
+    .contact-box {
+      background: linear-gradient(135deg, var(--navy), #0f2460);
+      border-radius: var(--radius-xl);
+      padding: 40px;
+      text-align: center;
+      margin-top: 24px;
+      color: var(--white);
+    }
+    .contact-box h3 { font-family: var(--font-head); font-size: 1.2rem; font-weight: 800; margin-bottom: 10px; }
+    .contact-box p { font-size: .875rem; color: rgba(255,255,255,.7); margin-bottom: 20px; }
+    .contact-box a { color: #93c5fd; text-decoration: underline; }
+
+    @media (max-width: 800px) {
+      .legal-layout { grid-template-columns: 1fr; gap: 32px; padding: 32px 20px; }
+      .legal-toc { position: static; }
+      .legal-section { padding: 24px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="legal-nav" aria-label="Page navigation">
+    <a href="index.html" class="legal-nav-back">
+      <i data-lucide="arrow-left"></i> Back to HireNova AI
+    </a>
+    <span style="font-size:.8rem;color:var(--gray-400);">Last updated: 24 April 2025</span>
+  </nav>
+
+  <div class="legal-hero" aria-label="Terms of Service header">
+    <div class="section-tag" style="margin-bottom:16px;">Legal</div>
+    <h1 class="legal-hero-title">Terms of Service</h1>
+    <p class="legal-hero-sub">Please read these terms carefully before using HireNova AI.</p>
+  </div>
+
+  <div class="legal-layout">
+
+    <!-- TOC -->
+    <aside class="legal-toc" aria-label="Table of contents">
+      <div class="toc-title">Contents</div>
+      <nav class="toc-list">
+        <a href="#t1" class="toc-link"><span class="toc-num">1</span> Acceptance</a>
+        <a href="#t2" class="toc-link"><span class="toc-num">2</span> Description</a>
+        <a href="#t3" class="toc-link"><span class="toc-num">3</span> Eligibility</a>
+        <a href="#t4" class="toc-link"><span class="toc-num">4</span> Accounts</a>
+        <a href="#t5" class="toc-link"><span class="toc-num">5</span> Subscriptions</a>
+        <a href="#t6" class="toc-link"><span class="toc-num">6</span> Acceptable Use</a>
+        <a href="#t7" class="toc-link"><span class="toc-num">7</span> AI Disclaimer</a>
+        <a href="#t8" class="toc-link"><span class="toc-num">8</span> Your Content</a>
+        <a href="#t9" class="toc-link"><span class="toc-num">9</span> Limitations</a>
+        <a href="#t10" class="toc-link"><span class="toc-num">10</span> Termination</a>
+        <a href="#t11" class="toc-link"><span class="toc-num">11</span> Governing Law</a>
+        <a href="#t12" class="toc-link"><span class="toc-num">12</span> Contact</a>
+      </nav>
+    </aside>
+
+    <main class="legal-content">
+
+      <section class="legal-section" id="t1" aria-labelledby="t1-h">
+        <span class="legal-section-num">Section 1</span>
+        <h2 id="t1-h">Acceptance of Terms</h2>
+        <p>By accessing or using HireNova AI (hirenova.ai) or any associated services, applications, or tools (collectively, the "Service"), you agree to be bound by these Terms of Service ("Terms"). If you do not agree with any part of these Terms, you must not use our Service.</p>
+        <p>These Terms constitute a legally binding agreement between you and HireNova AI Ltd, a company registered in England and Wales (Company No. 00000000), with its registered office at London, United Kingdom.</p>
+      </section>
+
+      <section class="legal-section" id="t2" aria-labelledby="t2-h">
+        <span class="legal-section-num">Section 2</span>
+        <h2 id="t2-h">Description of the Service</h2>
+        <p>HireNova AI provides an AI-powered career preparation platform that includes tools for CV analysis, job description matching, interview question generation, and performance feedback. The Service is designed to help users improve their career readiness and preparation.</p>
+        <div class="legal-callout">
+          <i data-lucide="info"></i>
+          <span>HireNova AI is a preparation and coaching tool. We do not place users in jobs, represent users to employers, or guarantee any employment outcome. See Section 7 for our full AI disclaimer.</span>
+        </div>
+      </section>
+
+      <section class="legal-section" id="t3" aria-labelledby="t3-h">
+        <span class="legal-section-num">Section 3</span>
+        <h2 id="t3-h">Eligibility</h2>
+        <p>You must be at least 16 years of age to use the Service. By registering an account, you confirm that you meet this requirement. If you are under 18, you confirm that you have obtained parental or guardian consent where required by applicable law.</p>
+        <p>The Service is available to individuals worldwide, though certain features may be tailored to specific regional CV standards (UK, US, Australia, Canada, EU).</p>
+      </section>
+
+      <section class="legal-section" id="t4" aria-labelledby="t4-h">
+        <span class="legal-section-num">Section 4</span>
+        <h2 id="t4-h">User Accounts</h2>
+        <p>To access the full features of the Service, you must register for an account. You agree to:</p>
+        <ul>
+          <li>Provide accurate, current, and complete information during registration</li>
+          <li>Maintain the security of your password and accept responsibility for all activity under your account</li>
+          <li>Notify us immediately at <a href="mailto:support@hirenova.ai">support@hirenova.ai</a> of any unauthorised use of your account</li>
+          <li>Not share your account credentials with any other person</li>
+          <li>Not create multiple accounts for the purpose of circumventing subscription limits or free trial terms</li>
+        </ul>
+        <p>We reserve the right to suspend or terminate accounts in violation of these Terms.</p>
+      </section>
+
+      <section class="legal-section" id="t5" aria-labelledby="t5-h">
+        <span class="legal-section-num">Section 5</span>
+        <h2 id="t5-h">Subscriptions, Free Trials &amp; Billing</h2>
+        <h3>Free Trial</h3>
+        <p>Paid plans include a 7-day free trial period for new users. No payment method is required to begin the Starter (free) plan. For Pro and Premium, a payment method may be required to activate the trial, but you will not be charged until the trial period ends. We will notify you 48 hours before any charge is made.</p>
+        <h3>Subscription Plans</h3>
+        <p>Paid subscriptions are billed on a monthly or annual basis as selected at sign-up. Prices are displayed inclusive of VAT where applicable. We reserve the right to change pricing with 30 days' notice.</p>
+        <h3>Cancellation</h3>
+        <p>You may cancel your subscription at any time from your account settings. Cancellation takes effect at the end of your current billing period. We do not provide refunds for partial billing periods, except where required by applicable consumer law.</p>
+        <div class="legal-warning">
+          <i data-lucide="alert-triangle"></i>
+          <span>If you believe you have been charged in error, contact us within 14 days at <a href="mailto:billing@hirenova.ai" style="color:inherit">billing@hirenova.ai</a>. We will investigate and resolve the issue promptly.</span>
+        </div>
+      </section>
+
+      <section class="legal-section" id="t6" aria-labelledby="t6-h">
+        <span class="legal-section-num">Section 6</span>
+        <h2 id="t6-h">Acceptable Use Policy</h2>
+        <p>You agree to use the Service lawfully and in a manner consistent with its intended purpose. You must not:</p>
+        <ul>
+          <li>Upload content that is illegal, defamatory, fraudulent, or infringes the intellectual property rights of others</li>
+          <li>Use the Service to generate misleading, deceptive, or fabricated CVs or application materials</li>
+          <li>Attempt to reverse-engineer, scrape, or extract AI model outputs for commercial purposes</li>
+          <li>Use automated bots, scripts, or tools to access the Service without our written permission</li>
+          <li>Circumvent any security measures or access controls</li>
+          <li>Upload malware, viruses, or any malicious code</li>
+          <li>Harass, threaten, or harm other users of the Service</li>
+        </ul>
+        <p>Violation of this policy may result in immediate termination of your account.</p>
+      </section>
+
+      <section class="legal-section" id="t7" aria-labelledby="t7-h">
+        <span class="legal-section-num">Section 7</span>
+        <h2 id="t7-h">AI-Powered Features — Disclaimer</h2>
+        <div class="legal-warning">
+          <i data-lucide="alert-triangle"></i>
+          <span><strong>Important:</strong> HireNova AI does not guarantee that use of the Service will result in a job offer, interview invitation, or any specific employment outcome.</span>
+        </div>
+        <p>Our AI-powered tools are designed to provide guidance, feedback, and preparation support. The outputs — including CV scores, keyword suggestions, interview question feedback, and match percentages — are generated by AI models and are provided for informational purposes only. They:</p>
+        <ul>
+          <li>May not perfectly reflect the preferences of any specific employer or recruiter</li>
+          <li>Should not be treated as definitive career advice or professional guidance</li>
+          <li>May occasionally contain errors, omissions, or inaccuracies</li>
+          <li>Are not a substitute for professional careers advice, legal employment guidance, or human expert review</li>
+        </ul>
+        <p>We are constantly improving our models, but no AI system is infallible. You remain responsible for the final content of any CV, application, or interview response you submit to employers.</p>
+      </section>
+
+      <section class="legal-section" id="t8" aria-labelledby="t8-h">
+        <span class="legal-section-num">Section 8</span>
+        <h2 id="t8-h">Your Content &amp; Intellectual Property</h2>
+        <p>You retain full ownership of all content you upload to or create within the Service, including your CV, cover letters, and interview responses ("Your Content"). By uploading content, you grant HireNova AI a limited, non-exclusive, royalty-free licence to process and display that content for the sole purpose of providing you with the Service.</p>
+        <p>We do not claim ownership of Your Content and will not share or sell it. You can delete Your Content from your account at any time. See our Privacy Policy for full details.</p>
+        <p>The HireNova AI platform, its design, underlying technology, branding, and all associated intellectual property are owned by HireNova AI Ltd and are protected by applicable intellectual property laws.</p>
+      </section>
+
+      <section class="legal-section" id="t9" aria-labelledby="t9-h">
+        <span class="legal-section-num">Section 9</span>
+        <h2 id="t9-h">Limitations of Liability</h2>
+        <p>To the maximum extent permitted by applicable law:</p>
+        <ul>
+          <li>HireNova AI is provided "as is" without warranties of any kind, express or implied</li>
+          <li>We do not warrant that the Service will be uninterrupted, error-free, or free of viruses</li>
+          <li>We shall not be liable for any indirect, incidental, special, or consequential damages arising from your use of the Service</li>
+          <li>Our total liability to you for any claim arising under these Terms shall not exceed the total amount you paid to us in the 12 months preceding the claim</li>
+        </ul>
+        <p>Nothing in these Terms limits our liability for death or personal injury caused by our negligence, fraud, or any other matter that cannot be excluded by law. This limitation does not affect your statutory consumer rights under UK law.</p>
+      </section>
+
+      <section class="legal-section" id="t10" aria-labelledby="t10-h">
+        <span class="legal-section-num">Section 10</span>
+        <h2 id="t10-h">Termination</h2>
+        <p>You may terminate your account at any time by deleting it from your account settings or by contacting us at <a href="mailto:support@hirenova.ai">support@hirenova.ai</a>.</p>
+        <p>We reserve the right to suspend or terminate your account without notice if we reasonably believe you have violated these Terms, engaged in fraudulent activity, or posed a risk to the security or integrity of the platform.</p>
+        <p>Upon termination, your right to use the Service will immediately cease. Provisions that by their nature should survive termination (including intellectual property, disclaimers, and limitations of liability) will do so.</p>
+      </section>
+
+      <section class="legal-section" id="t11" aria-labelledby="t11-h">
+        <span class="legal-section-num">Section 11</span>
+        <h2 id="t11-h">Governing Law &amp; Disputes</h2>
+        <p>These Terms are governed by and construed in accordance with the laws of England and Wales. You agree that any dispute arising from or relating to these Terms or the Service shall be subject to the exclusive jurisdiction of the courts of England and Wales.</p>
+        <p>We encourage you to contact us first to resolve any dispute informally. Most issues can be resolved quickly via <a href="mailto:support@hirenova.ai">support@hirenova.ai</a>.</p>
+      </section>
+
+      <section class="legal-section" id="t12" aria-labelledby="t12-h">
+        <span class="legal-section-num">Section 12</span>
+        <h2 id="t12-h">Contact</h2>
+        <p>For questions about these Terms, please contact:</p>
+        <div class="contact-box">
+          <h3>HireNova AI — Legal Team</h3>
+          <p>We aim to respond to all legal enquiries within 5 working days.</p>
+          <a href="mailto:legal@hirenova.ai">legal@hirenova.ai</a><br/><br/>
+          <a href="index.html" class="btn btn-outline" style="color:white; border-color:rgba(255,255,255,.3); margin-top:8px;">Return to Homepage</a>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <footer style="background:var(--gray-900); color:var(--gray-500); text-align:center; padding:28px 24px; font-size:.8rem; line-height:1.8;">
+    <p>© 2025 HireNova by Shaviva Ltd. All rights reserved. Registered in England &amp; Wales.</p>
+    <p style="margin-top:6px;">
+      <a href="index.html" style="color:var(--gray-400);">Home</a> ·
+      <a href="terms.html" style="color:var(--gray-400);">Terms of Service</a> ·
+      <a href="privacy.html" style="color:var(--gray-400);">Privacy Policy</a>
+    </p>
+  </footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      if (window.lucide) lucide.createIcons();
+
+      const sections = document.querySelectorAll('.legal-section');
+      const tocLinks = document.querySelectorAll('.toc-link');
+
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            tocLinks.forEach(l => { l.classList.remove('active-toc'); });
+            const active = document.querySelector(`.toc-link[href="#${entry.target.id}"]`);
+            if (active) active.classList.add('active-toc');
+          }
+        });
+      }, { threshold: 0.4, rootMargin: '0px 0px -50% 0px' });
+
+      sections.forEach(s => io.observe(s));
+    });
+  </script>
+</body>
+</html>
